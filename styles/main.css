@@ -1,0 +1,190 @@
+* {
+    --count_cols: 40;
+    --count_rows: 24;
+    --size_tail: 50px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body {
+    background-color: #000000;
+    color: #ffffff;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+h1 {
+    font-family: "Playfair Display";
+    font-size: 30px;
+    margin: 0px;
+    color: #000;
+}
+
+.menu {
+    position: fixed;
+    display: flex;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    background-color: #ffffff8c;
+    padding: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    z-index: 100;
+    color: #000;
+    gap: 15px;
+}
+
+.menu .restart {
+    display: flex;
+    width: 20px;
+    cursor: pointer;
+}
+
+.menu .counter {
+    display: flex;
+    align-items: center;
+}
+
+.menu .counter > img {
+    width: 20px;
+    height: 20px;
+}
+
+.field {
+    border: 3px dashed red;
+    background-color: #d0d0d0;
+    display: grid;
+    grid-template-columns: repeat(var(--count_cols), var(--size_tail));
+    grid-template-rows: repeat(var(--count_rows), var(--size_tail));
+    position: relative;
+    width: 100%;
+    height: 100%;
+    --health: 0;
+}
+
+.field > * {
+    position: relative;
+    background-size: contain;
+}
+
+.field .tile {
+    background-size: 100%;
+    background-image: url(../images/tile-.png);
+    z-index: 5;
+}
+
+.field .tileW {
+    background-image: url(../images/tile-W.png);
+}
+
+.field .tileE {
+    background-image: url(../images/tile-E.png);
+    z-index: 10;
+}
+
+.field .tileP {
+    background-image: url(../images/tile-P.png);
+    z-index: 10;
+}
+
+.field .tileHP {
+    background-image: url(../images/tile-HP.png);
+    z-index: 9;
+}
+
+.field .tileSW {
+    background-image: url(../images/tile-SW.png);
+    z-index: 9;
+}
+
+.tileP::after,
+.tileE::after {
+    content: "";
+    background: #FF0000;
+    --health-percent: calc(var(--health) * 1%);
+    background: linear-gradient(90deg, rgba(0, 255, 0, 1) var(--health-percent), rgba(255, 0, 0, 1) var(--health-percent));
+    z-index: 11;
+    position: absolute;
+    left: 0px;
+    top: 0px;
+    height: attr(data-foo);
+    width: 100%;
+    height: 3px;
+}
+
+.inventory-box {
+    border: 2px solid #d0d0d0;
+    float: left;
+}
+
+.inventory {
+    position: relative;
+    width: 800px;
+    height: 32px;
+}
+
+.cl {
+    clear: both;
+    display: block;
+}
+
+.modal {
+    position: fixed;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    opacity: 0;
+    visibility: hidden;
+    transition: ease .3s;
+    left: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.modal--active {
+    opacity: 1;
+    visibility: visible;
+    transition: ease .3s;
+}
+
+.shadow {
+    position: absolute;
+    background-color: #00000070;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+}
+
+.modal_wrap {
+    display: flex;
+    margin: auto;
+    background-color: #fff;
+    z-index: 4;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.modal_wrap > div {
+    display: none;
+    align-items: center;
+    gap: 15px;
+}
+
+#finish[data-status="win"] .modal-win,
+#finish[data-status="over"] .modal-over {
+    display: flex;
+}
+
+.modal-win > div,
+.modal-over > div {
+    display: flex;
+    width: 20px;
+    cursor: pointer;
+}
